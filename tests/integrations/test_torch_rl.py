@@ -1,7 +1,6 @@
 import gymnasium as gym
 import pytest
 
-
 pytest.importorskip("torchrl")
 from torchrl.data.datasets.minari_data import MinariExperienceReplay  # noqa: E402
 

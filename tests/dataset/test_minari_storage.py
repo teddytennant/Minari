@@ -21,7 +21,6 @@ from tests.common import (
     dummy_text_dataset,
 )
 
-
 file_path = os.path.join(os.path.expanduser("~"), ".minari", "datasets")
 
 

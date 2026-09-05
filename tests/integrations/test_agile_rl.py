@@ -6,7 +6,6 @@ import minari
 from minari import DataCollector
 from tests.common import create_dummy_dataset_with_collecter_env_helper
 
-
 pytest.importorskip("agile_rl")
 from agilerl.components.replay_buffer import ReplayBuffer  # noqa: E402
 from agilerl.utils.minari_utils import (  # noqa: E402

@@ -8,9 +8,8 @@ import shutil
 import subprocess
 import venv
 import warnings
-from collections import defaultdict
+from collections import OrderedDict, defaultdict
 from multiprocessing import Pool
-from typing import OrderedDict
 
 import generate_env_table
 import generate_gif
@@ -21,7 +20,6 @@ import minari
 from minari.dataset.minari_dataset import gen_dataset_id, parse_dataset_id
 from minari.namespace import download_namespace_metadata, get_namespace_metadata
 from minari.utils import get_dataset_spec_dict
-
 
 DATASET_FOLDER = pathlib.Path(__file__).parent.parent.joinpath("datasets")
 NAMESPACE_CONTENTS = defaultdict(OrderedDict)

@@ -2,8 +2,7 @@
 
 import os
 from collections import deque
-from typing import Any, Dict, List, Optional
-from typing_extensions import Annotated
+from typing import Annotated, Any
 
 import typer
 from gymnasium.envs.registration import EnvSpec
@@ -20,7 +19,6 @@ from minari.storage import get_dataset_path, hosting, local
 from minari.storage.remotes import DEFAULT_REMOTE
 from minari.utils import combine_datasets, get_dataset_spec_dict, get_env_spec_dict
 
-
 app = typer.Typer()
 
 
@@ -32,17 +30,16 @@ def _version_callback(value: bool):
 
 
 class TableTree:
-
     def __init__(
         self,
-        name: Optional[str] = None,
+        name: str | None = None,
         total_episodes: int = 0,
         total_steps: int = 0,
         size: float = 0,
-        authors: Optional[set] = None,
+        authors: set | None = None,
         count: int = 0,
-        sub_nodes: Optional[Dict] = None,
-        docs_url: Optional[str] = None,
+        sub_nodes: dict | None = None,
+        docs_url: str | None = None,
     ):
         self.name = name
         self.total_episodes = total_episodes
@@ -60,7 +57,7 @@ class TableTree:
         self.authors.update(other.authors)
         self.count += other.count
 
-    def to_row(self) -> List[str]:
+    def to_row(self) -> list[str]:
         if len(self.authors) == 0:
             authors = "Unknown"
         else:
@@ -100,7 +97,7 @@ class TableTree:
         return f"{num:.0f}{num_letters[i]}"
 
 
-def _show_dataset_table(datasets: Dict[str, Dict[str, Any]], table_title: str):
+def _show_dataset_table(datasets: dict[str, dict[str, Any]], table_title: str):
     MAX_ROWS_PER_GROUP = 10
 
     table_tree = TableTree()
@@ -161,7 +158,7 @@ def _show_dataset_table(datasets: Dict[str, Dict[str, Any]], table_title: str):
 @app.callback()
 def common(
     version: Annotated[
-        Optional[bool],
+        bool | None,
         typer.Option(
             "--version",
             "-v",
@@ -183,7 +180,7 @@ def list_cmd(
         bool, typer.Option("--all", "-a", help="Show all dataset versions.")
     ] = False,
     prefix: Annotated[
-        Optional[str], typer.Option("--prefix", "-p", help="Filter datasets by prefix.")
+        str | None, typer.Option("--prefix", "-p", help="Filter datasets by prefix.")
     ] = None,
 ):
     """List Minari datasets in local or remote storage."""
@@ -312,7 +309,7 @@ def show(dataset_id: Annotated[str, typer.Argument()]):
 
 
 @app.command()
-def delete(datasets: Annotated[List[str], typer.Argument()]):
+def delete(datasets: Annotated[list[str], typer.Argument()]):
     """Delete datasets from local database."""
     # check that the given local datasets exist
     local_dsts = local.list_local_datasets()
@@ -369,7 +366,7 @@ def download(
 
 @app.command()
 def upload(
-    datasets: Annotated[List[str], typer.Argument()],
+    datasets: Annotated[list[str], typer.Argument()],
     key_path: Annotated[str, typer.Option()],
 ):
     """Upload Minari datasets to the remote Farama server."""
@@ -409,7 +406,7 @@ def upload(
 
 @app.command()
 def combine(
-    datasets: Annotated[List[str], typer.Argument()],
+    datasets: Annotated[list[str], typer.Argument()],
     dataset_id: Annotated[str, typer.Option()],
 ):
     """Combine multiple datasets into a single Minari dataset."""

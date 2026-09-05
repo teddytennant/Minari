@@ -3,7 +3,6 @@ import pytest
 
 import minari
 
-
 pytest.importorskip("d3rlpy")
 from d3rlpy.datasets import get_minari  # noqa: E402
 

@@ -5,7 +5,6 @@ from absl import app, flags
 
 import minari
 
-
 FLAGS = flags.FLAGS
 flags.DEFINE_string("dataset_id", None, "Dataset ID")
 flags.DEFINE_string("path", None, "Path to save the gif")

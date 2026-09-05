@@ -13,7 +13,6 @@ from tests.common import (
     get_info_at_step_index,
 )
 
-
 MAX_UINT64 = np.iinfo(np.uint64).max
 
 

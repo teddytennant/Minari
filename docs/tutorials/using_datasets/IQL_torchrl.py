@@ -39,10 +39,11 @@ Implicit Q-Learning with TorchRL
 
 # %%
 import warnings
-import matplotlib.pyplot as plt
-import numpy as np
+
 import gymnasium
 import gymnasium_robotics
+import matplotlib.pyplot as plt
+import numpy as np
 import torch
 import torchrl
 
@@ -84,8 +85,8 @@ virtual_display.start()
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 # %%
-from torchrl.envs.libs.gym import GymEnv
 from torchrl.envs import DoubleToFloat, TransformedEnv
+from torchrl.envs.libs.gym import GymEnv
 
 # %%
 # We will be using the ``AdroitHandPen`` environment from `Gymnasium-Robotics <https://robotics.farama.org/envs/adroit_hand/adroit_pen/>`_. TorchRL is designed to be agnostic to different frameworks, so instead of working with a Gymnasium environment directly we load it using the ``GymEnv`` wrapper:
@@ -469,9 +470,10 @@ plt.show()
 # ~~~~~~~
 
 # %%
-from IPython.display import HTML
-from gymnasium.utils.save_video import save_video
 from base64 import b64encode
+
+from gymnasium.utils.save_video import save_video
+from IPython.display import HTML
 
 # %%
 # Evaluated over 100 episodes, the final performance is:

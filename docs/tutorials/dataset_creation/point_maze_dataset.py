@@ -25,7 +25,6 @@ import numpy as np
 
 from minari import DataCollector, StepDataCallback
 
-
 # %%
 # WayPoint Planner
 # ~~~~~~~~~~~~~~~~
@@ -280,9 +279,9 @@ class WaypointController:
                     np.array(self.current_control_target_id)
                 )
             else:
-                self.waypoint_targets[
+                self.waypoint_targets[self.current_control_target_id] = (
                     self.current_control_target_id
-                ] = self.current_control_target_id
+                )
                 self.current_control_target_id = self.global_target_id
                 self.current_control_target_xy = self.global_target_xy
 
@@ -372,7 +371,9 @@ total_steps = 10_000
 # continuing task => the episode doesn't terminate or truncate when reaching a goal
 # it will generate a new target. For this reason we set the maximum episode steps to
 # the desired size of our Minari dataset (evade truncation due to time limit)
-env = gym.make("PointMaze_Medium-v3", continuing_task=True, max_episode_steps=total_steps)
+env = gym.make(
+    "PointMaze_Medium-v3", continuing_task=True, max_episode_steps=total_steps
+)
 
 # Data collector wrapper to save temporary data while stepping. Characteristics:
 #   * Custom StepDataCallback to add extra state information to 'infos' and divide dataset in different episodes by overridng

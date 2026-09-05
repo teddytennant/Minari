@@ -24,7 +24,6 @@ import sphinx_gallery.gen_rst
 
 import minari
 
-
 project = "Minari"
 copyright = "2022"
 author = "Farama Foundation"

@@ -25,7 +25,6 @@ from tests.common import (
     test_spaces,
 )
 
-
 CODELINK = "https://github.com/Farama-Foundation/Minari/blob/main/tests/utils/test_dataset_creation.py"
 
 

@@ -1,12 +1,11 @@
 import json
 import os
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Iterable, Optional
 
 from minari.dataset.minari_storage import METADATA_FILE_NAME
 from minari.storage.datasets_root_dir import get_dataset_path
 from minari.storage.remotes.cloud_storage import CloudStorage
-
 
 try:
     import google.cloud.storage as gcp_storage
@@ -21,7 +20,7 @@ _NAMESPACE_METADATA_FILENAME = "namespace_metadata.json"
 
 
 class GCPStorage(CloudStorage):
-    def __init__(self, name: str, token: Optional[str] = None) -> None:
+    def __init__(self, name: str, token: str | None = None) -> None:
         if token is None:
             self.storage_client = gcp_storage.Client.create_anonymous_client()
         else:
@@ -45,7 +44,7 @@ class GCPStorage(CloudStorage):
                 blob = self.bucket.blob(remote_path)
                 blob.upload_from_filename(local_file)
 
-    def list_datasets(self, prefix: Optional[str] = None) -> Iterable[str]:
+    def list_datasets(self, prefix: str | None = None) -> Iterable[str]:
         for blob in self.bucket.list_blobs(prefix=prefix):
             if os.path.basename(blob.name) == METADATA_FILE_NAME:
                 yield os.path.dirname(os.path.dirname(blob.name))

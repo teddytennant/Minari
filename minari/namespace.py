@@ -3,13 +3,13 @@ import json
 import os
 import re
 import warnings
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional
+from typing import Any
 
 from minari.storage import get_dataset_path
 from minari.storage.hosting import get_cloud_storage
 from minari.storage.local import list_non_hidden_dirs
-
 
 NAMESPACE_REGEX = re.compile(r"[-_\w][-_\w/]*[-_\w]+")
 NAMESPACE_METADATA_FILENAME = "namespace_metadata.json"
@@ -17,7 +17,7 @@ NAMESPACE_METADATA_FILENAME = "namespace_metadata.json"
 
 def create_namespace(
     namespace: str,
-    description: Optional[str] = None,
+    description: str | None = None,
     **kwargs,
 ) -> None:
     """Create a local namespace.
@@ -58,7 +58,7 @@ def create_namespace(
 
 def update_namespace_metadata(
     namespace: str,
-    description: Optional[str] = None,
+    description: str | None = None,
     **kwargs,
 ) -> None:
     """Update an existing local namespace, overwriting existing namespace metadata.
@@ -83,7 +83,7 @@ def update_namespace_metadata(
         json.dump(metadata, file)
 
 
-def get_namespace_metadata(namespace: str) -> Dict[str, Any]:
+def get_namespace_metadata(namespace: str) -> dict[str, Any]:
     """Load local namespace metadata.
 
     Note: The namespace API is an experimental feature and may change in future releases.
@@ -137,7 +137,7 @@ def delete_namespace(namespace: str) -> None:
     os.rmdir(directory)
 
 
-def list_local_namespaces() -> List[str]:
+def list_local_namespaces() -> list[str]:
     """Get the names of the namespaces in the local database.
 
     Note: The namespace API is an experimental feature and may change in future releases.
@@ -167,7 +167,7 @@ def list_local_namespaces() -> List[str]:
     return sorted(namespaces)
 
 
-def list_remote_namespaces() -> List[str]:
+def list_remote_namespaces() -> list[str]:
     """Get the names of the namespaces in the remote server.
 
     Note: The namespace API is an experimental feature and may change in future releases.
@@ -241,7 +241,7 @@ def upload_namespace(namespace: str, token: str) -> None:
             cloud_storage.upload_namespace(parent_namespace)
 
 
-def namespace_hierarchy(namespace: Optional[str]) -> Iterable[str]:
+def namespace_hierarchy(namespace: str | None) -> Iterable[str]:
     """Get all parent namespaces of a given namespace.
 
     Args:
@@ -258,7 +258,7 @@ def namespace_hierarchy(namespace: Optional[str]) -> Iterable[str]:
         yield os.path.join(*namespace_parts[: i + 1])
 
 
-def validate_namespace(namespace: Optional[str]) -> None:
+def validate_namespace(namespace: str | None) -> None:
     """Validate a namespace identifier.
 
     Note: The namespace API is an experimental feature and may change in future releases.

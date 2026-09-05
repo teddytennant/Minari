@@ -4,8 +4,7 @@ import os
 import pathlib
 import re
 import warnings
-from collections import defaultdict
-from typing import OrderedDict
+from collections import OrderedDict, defaultdict
 
 import yaml
 from gen_dataset_md import (
@@ -20,7 +19,6 @@ from md_utils import dict_to_table
 import minari
 from minari.dataset.minari_dataset import gen_dataset_id, parse_dataset_id
 from minari.utils import get_dataset_spec_dict
-
 
 logger = logging.getLogger(__name__)
 

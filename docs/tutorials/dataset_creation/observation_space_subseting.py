@@ -28,7 +28,6 @@ import minari
 from minari import DataCollector
 from minari.data_collector.callbacks import StepDataCallback
 
-
 gym.register_envs(gymnasium_robotics)
 
 

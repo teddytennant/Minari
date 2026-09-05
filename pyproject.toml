@@ -72,47 +72,76 @@ include = ["minari", "minari.*"]
 
 # Linters and Test tools #######################################################
 
-[tool.black]
-safe = true
-force-exclude = "docs/tutorials/"
+[tool.ruff.lint]
+select = [
+    "E",  # pycodestyle errors
+    "F",  # pyflakes
+    "UP", # pyupgrade
+    "I",  # isort
+    "D",  # pydocstyle
+    "B",  # bugbear
+]
+ignore = [
+    "E501",
+    # same add-ignore set as the previous pydocstyle hook
+    "D100",
+    "D101",
+    "D102",
+    "D103",
+    "D104",
+    "D105",
+    "D107",
+    "D417",
+    # bugbear: need per-site judgement, not a mechanical sweep
+    "B006",
+    "B007",
+    "B008",
+    "B028",
+    "B904",
+    "B905",
+    "UP007",
+    "UP031",
+    "UP035",
+]
 
-[tool.isort]
-atomic = true
-profile = "black"
-src_paths = ["minari", "tests"]
-extra_standard_library = ["typing_extensions"]
-indent = 4
-lines_after_imports = 2
-multi_line_output = 3
+[tool.ruff.lint.per-file-ignores]
+"*/__init__.py" = ["F401"]
+"tests/*" = ["D"]
+"docs/*" = ["D"]
+"docs/tutorials/**/*.py" = ["E402", "E501", "E703", "F401"]
+"docs/_scripts/gen_dataset_md.py" = ["E221", "E222", "E231", "E272"]
 
-[tool.pyright]
-include = ["minari/**", "tests/**"]
-exclude = ["**/node_modules", "**/__pycache__"]
-strict = []
+[tool.ruff.lint.pydocstyle]
+convention = "google"
 
-typeCheckingMode = "basic"
-pythonVersion = "3.12"
-pythonPlatform = "All"
-typeshedPath = "typeshed"
-enableTypeIgnoreComments = true
+[tool.ruff.lint.isort]
+known-first-party = ["minari"]
 
-# This is required as the CI pre-commit does not download the module (i.e. numpy, pygame, box2d)
-#   Therefore, we have to ignore missing imports
-reportMissingImports = "none"
-# Some modules are missing type stubs, which is an issue when running pyright locally
-reportMissingTypeStubs = false
-# For warning and error, will raise an error when
-reportInvalidTypeVarUse = "none"
+[tool.ty.src]
+include = ["minari"]
+exclude = ["tests", "**/node_modules", "**/__pycache__"]
 
-# reportUnknownMemberType = "warning"  # -> raises 6035 warnings
-# reportUnknownParameterType = "warning"  # -> raises 1327 warnings
-# reportUnknownVariableType = "warning"  # -> raises 2585 warnings
-# reportUnknownArgumentType = "warning"  # -> raises 2104 warnings
-reportGeneralTypeIssues = "error"  # -> commented out raises 489 errors
-reportUntypedFunctionDecorator = "none"  # -> pytest.mark.parameterize issues
+[tool.ty.analysis]
+respect-type-ignore-comments = true
 
-reportPrivateUsage = "warning"
-reportUnboundVariable = "warning"
+[tool.ty.terminal]
+error-on-warning = false
+
+[tool.ty.environment]
+python-version = "3.11"
+python-platform = "all"
+
+[tool.ty.rules]
+invalid-argument-type = "warn"            # TODO remove
+invalid-assignment = "warn"               # TODO remove
+invalid-method-override = "warn"          # TODO remove
+invalid-return-type = "warn"              # TODO remove
+missing-argument = "warn"                 # TODO remove
+no-matching-overload = "warn"             # TODO remove
+unresolved-attribute = "warn"             # TODO remove
+unresolved-import = "warn"                # TODO remove
+unsupported-operator = "warn"             # TODO remove
+unused-ignore-comment = "warn"            # TODO remove
 
 [tool.pytest.ini_options]
 filterwarnings = ['ignore:.*`eval_env` is set to None']

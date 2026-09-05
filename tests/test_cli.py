@@ -9,7 +9,6 @@ from minari.storage.hosting import list_remote_datasets
 from tests.common import skip_if_error
 from tests.dataset.test_dataset_download import get_latest_compatible_dataset_id
 
-
 runner = CliRunner()
 
 

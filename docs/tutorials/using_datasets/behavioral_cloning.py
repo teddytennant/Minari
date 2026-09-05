@@ -30,7 +30,6 @@ from tqdm.auto import tqdm
 import minari
 from minari import DataCollector
 
-
 torch.manual_seed(42)
 
 # %%
@@ -52,8 +51,8 @@ train()
 # Now let's generate the dataset using the `DataCollector <https://minari.farama.org/api/data_collector/>`_ wrapper:
 #
 
-env = DataCollector(gym.make('CartPole-v1'))
-path = os.path.abspath('') + '/logs/ppo/CartPole-v1_1/best_model'
+env = DataCollector(gym.make("CartPole-v1"))
+path = os.path.abspath("") + "/logs/ppo/CartPole-v1_1/best_model"
 agent = PPO.load(path)
 
 total_episodes = 1_000
@@ -71,7 +70,7 @@ dataset = env.create_dataset(
     algorithm_name="ExpertPolicy",
     code_permalink="https://minari.farama.org/tutorials/behavioral_cloning",
     author="Farama",
-    author_email="contact@farama.org"
+    author_email="contact@farama.org",
 )
 
 # %%
@@ -97,6 +96,7 @@ class PolicyNetwork(nn.Module):
         x = self.fc3(x)
         return x
 
+
 # %%
 # In this scenario, the output dimension will be two, as previously mentioned. As for the input dimension, it will be four, corresponding to the observation space of ``CartPole-v1``.
 # Our next step is to load the dataset and set up the training loop. The ``MinariDataset`` is compatible with the PyTorch Dataset API, allowing us to load it directly using `PyTorch DataLoader <https://pytorch.org/docs/stable/data.html>`_.
@@ -108,26 +108,22 @@ def collate_fn(batch):
     return {
         "id": torch.Tensor([x.id for x in batch]),
         "observations": torch.nn.utils.rnn.pad_sequence(
-            [torch.as_tensor(x.observations) for x in batch],
-            batch_first=True
+            [torch.as_tensor(x.observations) for x in batch], batch_first=True
         ),
         "actions": torch.nn.utils.rnn.pad_sequence(
-            [torch.as_tensor(x.actions) for x in batch],
-            batch_first=True
+            [torch.as_tensor(x.actions) for x in batch], batch_first=True
         ),
         "rewards": torch.nn.utils.rnn.pad_sequence(
-            [torch.as_tensor(x.rewards) for x in batch],
-            batch_first=True
+            [torch.as_tensor(x.rewards) for x in batch], batch_first=True
         ),
         "terminations": torch.nn.utils.rnn.pad_sequence(
-            [torch.as_tensor(x.terminations) for x in batch],
-            batch_first=True
+            [torch.as_tensor(x.terminations) for x in batch], batch_first=True
         ),
         "truncations": torch.nn.utils.rnn.pad_sequence(
-            [torch.as_tensor(x.truncations) for x in batch],
-            batch_first=True
-        )
+            [torch.as_tensor(x.truncations) for x in batch], batch_first=True
+        ),
     }
+
 
 # %%
 # We can now proceed to load the data and create the training loop.
@@ -135,7 +131,9 @@ def collate_fn(batch):
 
 
 minari_dataset = minari.load_dataset("cartpole/expert-v0")
-dataloader = DataLoader(minari_dataset, batch_size=256, shuffle=True, collate_fn=collate_fn)
+dataloader = DataLoader(
+    minari_dataset, batch_size=256, shuffle=True, collate_fn=collate_fn
+)
 
 env = minari_dataset.recover_environment()
 observation_space = env.observation_space
@@ -155,7 +153,7 @@ num_epochs = 32
 
 for epoch in range(num_epochs):
     for batch in dataloader:
-        a_pred = policy_net(batch['observations'][:, :-1])
+        a_pred = policy_net(batch["observations"][:, :-1])
         a_hat = F.one_hot(batch["actions"].type(torch.int64))
         loss = loss_fn(a_pred, a_hat.type(torch.float32))
 

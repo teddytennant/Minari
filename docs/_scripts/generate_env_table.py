@@ -4,7 +4,6 @@ from md_utils import dict_to_table
 
 from minari.utils import get_env_spec_dict
 
-
 FLAGS = flags.FLAGS
 flags.DEFINE_string("env_spec", None, "Environment spec json file")
 flags.DEFINE_string("file_name", None, "File name to save the md file")

@@ -3,8 +3,8 @@ from __future__ import annotations
 import io
 import pathlib
 from collections import OrderedDict
+from collections.abc import Iterable
 from itertools import zip_longest
-from typing import Dict, Iterable, List, Optional, Tuple, Union
 
 import gymnasium as gym
 import numpy as np
@@ -12,7 +12,6 @@ from PIL import Image
 
 from minari.data_collector import EpisodeBuffer
 from minari.dataset.minari_storage import MinariStorage, is_image_space
-
 
 try:
     import h5py
@@ -53,7 +52,7 @@ class HDF5Storage(MinariStorage):
         return obj
 
     def update_episode_metadata(
-        self, metadatas: Iterable[Dict], episode_indices: Optional[Iterable] = None
+        self, metadatas: Iterable[dict], episode_indices: Iterable | None = None
     ):
         if episode_indices is None:
             episode_indices = range(self.total_episodes)
@@ -74,7 +73,7 @@ class HDF5Storage(MinariStorage):
 
         self.update_metadata({"dataset_size": self.get_size()})
 
-    def get_episode_metadata(self, episode_indices: Iterable[int]) -> Iterable[Dict]:
+    def get_episode_metadata(self, episode_indices: Iterable[int]) -> Iterable[dict]:
         with h5py.File(self._file_path, "r") as file:
             for ep_idx in episode_indices:
                 ep_group = file[f"episode_{ep_idx}"]
@@ -88,9 +87,9 @@ class HDF5Storage(MinariStorage):
 
     def _decode_space(
         self,
-        hdf_ref: Union[h5py.Group, h5py.Dataset, h5py.Datatype],
+        hdf_ref: h5py.Group | h5py.Dataset | h5py.Datatype,
         space: gym.spaces.Space,
-    ) -> Union[Dict, Tuple, List, np.ndarray]:
+    ) -> dict | tuple | list | np.ndarray:
         assert not isinstance(hdf_ref, h5py.Datatype)
 
         if isinstance(space, gym.spaces.Tuple):
@@ -162,9 +161,9 @@ class HDF5Storage(MinariStorage):
             for eps_buff in episodes:
                 total_episodes = len(file.keys())
                 episode_id = eps_buff.id if eps_buff.id is not None else total_episodes
-                assert (
-                    episode_id <= total_episodes
-                ), "Invalid episode id; ids must be sequential."
+                assert episode_id <= total_episodes, (
+                    "Invalid episode id; ids must be sequential."
+                )
                 episode_group = _get_from_h5py(file, f"episode_{episode_id}")
                 episode_group.attrs["id"] = episode_id
                 if eps_buff.seed is not None:
@@ -218,15 +217,15 @@ def _get_from_h5py(group: h5py.Group, name: str) -> h5py.Group:
 
 
 def _add_episode_to_group(
-    episode_buffer: Dict,
+    episode_buffer: dict,
     episode_group: h5py.Group,
-    spaces: Optional[Dict[str, gym.Space]] = None,
+    spaces: dict[str, gym.Space] | None = None,
 ):
     # TODO: simplify
     for key, data in episode_buffer.items():
         space = spaces.get(key) if spaces is not None else None
         if isinstance(data, dict):
-            subspaces: Optional[Dict[str, gym.Space]] = None
+            subspaces: dict[str, gym.Space] | None = None
             if space is not None:
                 assert isinstance(space, gym.spaces.Dict)
                 subspaces = dict(space.spaces)
@@ -242,7 +241,7 @@ def _add_episode_to_group(
                 }
             episode_group_to_clear = _get_from_h5py(episode_group, key)
             _add_episode_to_group(dict_data, episode_group_to_clear, subspaces)
-        elif isinstance(data, List) and all(
+        elif isinstance(data, list) and all(
             isinstance(entry, OrderedDict) for entry in data
         ):  # list of OrderedDict
             dict_data = {key: [entry[key] for entry in data] for key in data[0].keys()}
@@ -282,7 +281,7 @@ def encode_frame(frame: np.ndarray) -> np.ndarray:
     return np.frombuffer(buffer.getvalue(), dtype=np.uint8).flatten()
 
 
-def _decode_info(info_group: h5py.Group) -> Dict:
+def _decode_info(info_group: h5py.Group) -> dict:
     result = {}
     for key, value in info_group.items():
         if isinstance(value, h5py.Group):
@@ -296,7 +295,7 @@ def _decode_info(info_group: h5py.Group) -> Dict:
     return result
 
 
-def flatten_dict(d: Dict, parent_key: str) -> Dict:
+def flatten_dict(d: dict, parent_key: str) -> dict:
     flatten_d = {}
     for k, v in d.items():
         new_key = f"{parent_key}/{k}"
@@ -307,7 +306,7 @@ def flatten_dict(d: Dict, parent_key: str) -> Dict:
     return flatten_d
 
 
-def unflatten_dict(d: Dict) -> Dict:
+def unflatten_dict(d: dict) -> dict:
     result = {}
     for k, v in d.items():
         keys = k.split("/")

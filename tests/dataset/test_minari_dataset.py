@@ -397,9 +397,7 @@ def test_missing_env_module(data_format):
     path = os.path.join(dataset.storage.data_path, METADATA_FILE_NAME)
     with open(path) as file:
         metadata = json.load(file)
-    metadata[
-        "env_spec"
-    ] = r"""{
+    metadata["env_spec"] = r"""{
         "id": "DummyEnv-v0",
         "entry_point": "dummymodule:dummyenv",
         "reward_threshold": null,

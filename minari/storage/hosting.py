@@ -5,14 +5,12 @@ import os
 import warnings
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from typing import Dict, Optional
 
 from minari.dataset.minari_dataset import gen_dataset_id, parse_dataset_id
 from minari.dataset.minari_storage import MinariStorage
 from minari.storage.datasets_root_dir import get_dataset_path
 from minari.storage.local import load_dataset
 from minari.storage.remotes import get_cloud_storage
-
 
 # Use importlib due to circular import when: "from minari import __version__"
 __version__ = importlib.metadata.version("minari")
@@ -185,11 +183,11 @@ def download_dataset(dataset_id: str, force_download: bool = False):
 
 
 def list_remote_datasets(
-    remote_path: Optional[str] = None,
-    prefix: Optional[str] = None,
+    remote_path: str | None = None,
+    prefix: str | None = None,
     latest_version: bool = False,
     compatible_minari_version: bool = False,
-) -> Dict[str, Dict[str, str]]:
+) -> dict[str, dict[str, str]]:
     """Get the names and metadata of all the Minari datasets in the remote Farama server.
 
     Args:

@@ -1,5 +1,3 @@
-from typing import List
-
 import pytest
 from huggingface_hub.errors import HfHubHTTPError
 
@@ -11,7 +9,6 @@ from tests.common import (
     get_latest_compatible_dataset_id,
     skip_if_error,
 )
-
 
 env_names = ["pen", "door", "hammer", "relocate"]
 
@@ -112,7 +109,7 @@ def test_download_error_messages(monkeypatch):
         minari.download_dataset("D4RL/door/human-v999", force_download=True)
 
     # 4. Check that the dataset version is compatible with the local installed Minari version
-    def patch_get_remote_dataset(compatible_v: List[int], not_compatible_v: List[int]):
+    def patch_get_remote_dataset(compatible_v: list[int], not_compatible_v: list[int]):
         compatible_metadata = {"minari_version": minari.__version__}
         not_compatible_metadata = {"minari_version": "not-compatible-version"}
 

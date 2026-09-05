@@ -5,8 +5,8 @@ import logging
 import os
 import re
 import warnings
+from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass, field
-from typing import Callable, Iterable, Iterator, List
 
 import gymnasium as gym
 import numpy as np
@@ -18,7 +18,6 @@ from packaging.version import Version
 from minari.data_collector.episode_buffer import EpisodeBuffer
 from minari.dataset.episode_data import EpisodeData
 from minari.dataset.minari_storage import MinariStorage, PathLike
-
 
 VERSION_RE = r"(?:-v(?P<version>\d+))"
 DATASET_NAME_RE = r"(?:(?P<dataset>[-_\w]+?))"
@@ -79,7 +78,7 @@ class MinariDatasetSpec:
     total_episodes: int
     total_steps: int
     dataset_id: str
-    combined_datasets: List[str]
+    combined_datasets: list[str]
     observation_space: gym.Space
     action_space: gym.Space
     data_path: str
@@ -278,7 +277,7 @@ class MinariDataset:
         episodes_data = self.storage.get_episodes(episode_indices)
         return map(lambda data: EpisodeData(**data), episodes_data)
 
-    def update_dataset_from_buffer(self, buffer: List[EpisodeBuffer]):
+    def update_dataset_from_buffer(self, buffer: list[EpisodeBuffer]):
         """Additional data can be added to the Minari Dataset from a list of episode dictionary buffers.
 
         Args:
@@ -341,7 +340,7 @@ class MinariDataset:
         return self._env_spec
 
     @property
-    def combined_datasets(self) -> List[str]:
+    def combined_datasets(self) -> list[str]:
         """If this Minari dataset is a combination of other subdatasets, return a list with the subdataset names."""
         if self._combined_datasets is None:
             return []

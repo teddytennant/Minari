@@ -3,13 +3,13 @@ from __future__ import annotations
 import io
 import json
 import pathlib
+from collections.abc import Iterable, Sequence
 from itertools import zip_longest
-from typing import Any, Dict, Iterable, Optional, Sequence
+from typing import Any
 
 import gymnasium as gym
 import numpy as np
 from PIL import Image
-
 
 try:
     import pyarrow as pa
@@ -21,7 +21,6 @@ except ImportError:
 
 from minari.data_collector.episode_buffer import EpisodeBuffer
 from minari.dataset.minari_storage import MinariStorage, is_image_space
-
 
 _FIXEDLIST_SPACES = (gym.spaces.Box, gym.spaces.MultiDiscrete, gym.spaces.MultiBinary)
 
@@ -49,7 +48,7 @@ class ArrowStorage(MinariStorage):
         return cls(data_path, observation_space, action_space, jpeg_encoding)
 
     def update_episode_metadata(
-        self, metadatas: Iterable[Dict], episode_indices: Optional[Iterable] = None
+        self, metadatas: Iterable[dict], episode_indices: Iterable | None = None
     ):
         if episode_indices is None:
             episode_indices = range(self.total_episodes)
@@ -74,7 +73,7 @@ class ArrowStorage(MinariStorage):
 
         self.update_metadata({"dataset_size": self.get_size()})
 
-    def get_episode_metadata(self, episode_indices: Iterable[int]) -> Iterable[Dict]:
+    def get_episode_metadata(self, episode_indices: Iterable[int]) -> Iterable[dict]:
         for episode_id in episode_indices:
             metadata_path = self.data_path.joinpath(str(episode_id), "metadata.json")
             with open(metadata_path) as file:

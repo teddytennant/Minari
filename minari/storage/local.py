@@ -3,7 +3,7 @@ import os
 import pathlib
 import shutil
 import warnings
-from typing import Dict, Iterable, Optional, Tuple, Union
+from collections.abc import Iterable
 
 from minari.dataset.minari_dataset import (
     MinariDataset,
@@ -13,7 +13,6 @@ from minari.dataset.minari_dataset import (
 from minari.dataset.minari_storage import MinariStorage
 from minari.storage import hosting
 from minari.storage.datasets_root_dir import get_dataset_path
-
 
 # Use importlib due to circular import when: "from minari import __version__"
 __version__ = importlib.metadata.version("minari")
@@ -26,7 +25,7 @@ def list_non_hidden_dirs(path: pathlib.Path) -> Iterable[str]:
             yield d.name
 
 
-def dataset_id_sort_key(dataset_id: str) -> Tuple[str, str, int]:
+def dataset_id_sort_key(dataset_id: str) -> tuple[str, str, int]:
     """Key for sorting dataset ids first by namespace, and then alphabetically."""
     namespace, dataset_name, version = parse_dataset_id(dataset_id)
     namespace = "" if namespace is None else namespace
@@ -60,8 +59,8 @@ def load_dataset(dataset_id: str, download: bool = False):
 def list_local_datasets(
     latest_version: bool = False,
     compatible_minari_version: bool = False,
-    prefix: Optional[str] = None,
-) -> Dict[str, Dict[str, Union[str, int, bool]]]:
+    prefix: str | None = None,
+) -> dict[str, dict[str, str | int | bool]]:
     """Get the ids and metadata of all the Minari datasets in the local database.
 
     Args:

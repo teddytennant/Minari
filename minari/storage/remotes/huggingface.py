@@ -1,9 +1,9 @@
 import json
 import os
 import warnings
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, Iterable, Optional, Tuple
-
+from typing import Any
 
 try:
     from huggingface_hub import HfApi
@@ -17,17 +17,15 @@ from minari.dataset.minari_storage import METADATA_FILE_NAME
 from minari.storage.datasets_root_dir import get_dataset_path
 from minari.storage.remotes.cloud_storage import CloudStorage
 
-
 _NAMESPACE_METADATA_FILENAME = "namespace_metadata.json"
 
 
 class HuggingFaceStorage(CloudStorage):
-
-    def __init__(self, name: str, token: Optional[str] = None) -> None:
+    def __init__(self, name: str, token: str | None = None) -> None:
         self.name = name
         self._api = HfApi(token=token)
 
-    def _decompose_path(self, path: str) -> Tuple[str, str]:
+    def _decompose_path(self, path: str) -> tuple[str, str]:
         root, *rem = path.split("/")
         return root, "/".join(rem)
 
@@ -104,7 +102,7 @@ class HuggingFaceStorage(CloudStorage):
             repo_type="dataset",
         )
 
-    def list_datasets(self, prefix: Optional[str] = None) -> Iterable[str]:
+    def list_datasets(self, prefix: str | None = None) -> Iterable[str]:
         if prefix is not None:
             group_name, _ = self._decompose_path(prefix)
         else:
